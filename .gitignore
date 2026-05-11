@@ -1,0 +1,48 @@
+# Binarios y ejecutables
+cloudflared.exe
+*.exe
+
+# Logs (pueden contener datos SAP sensibles)
+*.log
+backend/robot_debug.log
+backend/flask.log
+tunnel.log
+
+# Archivos de configuracion temporales del tunnel
+tunnel-config.js
+
+# Python cache
+backend/__pycache__/
+*.pyc
+*.pyo
+
+# Scripts de debug y descubrimiento SAP (uso interno)
+backend/debug_*.py
+backend/discover_*.py
+backend/dump_*.py
+backend/check_*.py
+backend/deep_*.py
+backend/find_*.py
+backend/list_*.py
+backend/test_*.py
+
+# Datos JSON de SAP (pueden contener info sensible)
+backend/sap_tree.json
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Backups y archivos temporales locales
+backup_*/
+backups/
+scratch/
+*.zip
+sap_ui_dump.txt
+test.py
+check_braces.js
+
+# Scripts y lanzadores de ejecución local
+*.bat
+*.vbs
+*.ps1

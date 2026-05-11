@@ -1,0 +1,58 @@
+name: Deploy SAP Dashboard to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:  # Permite disparo manual desde GitHub UI
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Solo un deploy a la vez
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar archivos frontend (excluir backend y archivos sensibles)
+        run: |
+          mkdir -p ./deploy
+          # Copiar solo el frontend
+          cp index.html ./deploy/
+          cp styles.css ./deploy/
+          cp script.js ./deploy/
+          cp bitacora.html ./deploy/ 2>/dev/null || echo "bitacora.html no encontrado, omitiendo"
+          cp proyecto-silos.html ./deploy/ 2>/dev/null || echo "proyecto-silos.html no encontrado, omitiendo"
+          cp silos-dashboard.css ./deploy/ 2>/dev/null || echo "silos-dashboard.css no encontrado, omitiendo"
+          cp silos-dashboard.js ./deploy/ 2>/dev/null || echo "silos-dashboard.js no encontrado, omitiendo"
+          # Copiar assets si existen
+          if [ -d "assets" ]; then cp -r assets ./deploy/; fi
+          # NO copiar: backend/, cloudflared.exe, *.log, *.bat, *.vbs, *.ps1
+          echo "Archivos para deploy:"
+          ls -la ./deploy/
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v4
+
+      - name: Subir artefacto a Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './deploy'
+
+      - name: Desplegar a GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

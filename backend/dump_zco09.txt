@@ -1,0 +1,32 @@
+Pantalla: Liquidación real: Órdenes
+================================================================================
+Type=GuiLabel | Name=KASS_FIELDS-SELMETHOD | Text=Procedimiento selec. | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/subBLOCK1:SAPLKASS:0100/lblKASS_FIELDS-SELMETHOD
+Type=GuiCTextField | Name=GD-SEL_REPIDTXT | Text=Órdenes CO selección estándar | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/subBLOCK1:SAPLKASS:0100/ctxtGD-SEL_REPIDTXT
+Type=GuiLabel | Name=CODIA-VARIANT | Text=Variante selección | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/subBLOCK1:SAPLKASS:0100/lblCODIA-VARIANT
+Type=GuiCTextField | Name=CODIA-VARIANT | Text=PM | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/subBLOCK1:SAPLKASS:0100/ctxtCODIA-VARIANT
+Type=GuiTextField | Name=CODIA-STEXT | Text= | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/subBLOCK1:SAPLKASS:0100/txtCODIA-STEXT
+Type=GuiLabel | Name=LKO74-PERIO | Text=Período liquidación | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/lblLKO74-PERIO
+Type=GuiCTextField | Name=LKO74-PERIO | Text= | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/ctxtLKO74-PERIO
+Type=GuiLabel | Name=LKO74-BUPERIO | Text=Período contable | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/lblLKO74-BUPERIO
+Type=GuiCTextField | Name=LKO74-BUPERIO | Text= | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/ctxtLKO74-BUPERIO
+Type=GuiLabel | Name=LKO74-GJAHR | Text=Ejercicio | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/lblLKO74-GJAHR
+Type=GuiTextField | Name=LKO74-GJAHR | Text= | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/txtLKO74-GJAHR
+Type=GuiLabel | Name=LKO74-BZDAT | Text=Fecha valor AF | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/lblLKO74-BZDAT
+Type=GuiCTextField | Name=LKO74-BZDAT | Text= | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/ctxtLKO74-BZDAT
+Type=GuiLabel | Name=LKO74-VAART | Text=Forma de proceso | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/lblLKO74-VAART
+Type=GuiComboBox | Name=LKO74-VAART | Text=Automáticamente                                                                                                                                                                                                                                                | Tooltip=
+  ID: /app/con[1]/ses[0]/wnd[0]/usr/cmbLKO74-VAART
